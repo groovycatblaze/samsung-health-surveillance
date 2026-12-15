@@ -1,0 +1,116 @@
+{
+ "total_clusters": 5,
+ "clusters": [
+  {
+   "cluster_id": 1,
+   "states": [
+    "Andhra Pradesh",
+    "Delhi",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Karnataka",
+    "Kerala",
+    "Maharashtra",
+    "Odisha",
+    "Puducherry",
+    "Punjab",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "West Bengal"
+   ],
+   "size": 17,
+   "mean_indicators": {
+    "Obesity_Women": 32.4,
+    "Obesity_Men": 30.3,
+    "Anaemia_Women": 55.0,
+    "Anaemia_Children": 63.6,
+    "BloodSugar_Women": 16.3,
+    "BloodSugar_Men": 18.3,
+    "Hypertension_Women": 24.9,
+    "Hypertension_Men": 28.3
+   }
+  },
+  {
+   "cluster_id": 2,
+   "states": [
+    "Jammu & Kashmir"
+   ],
+   "size": 1,
+   "mean_indicators": {
+    "Obesity_Women": 29.3,
+    "Obesity_Men": 31.6,
+    "Anaemia_Women": 65.9,
+    "Anaemia_Children": 72.7,
+    "BloodSugar_Women": 8.7,
+    "BloodSugar_Men": 8.0,
+    "Hypertension_Women": 20.0,
+    "Hypertension_Men": 18.9
+   }
+  },
+  {
+   "cluster_id": 3,
+   "states": [
+    "Arunachal Pradesh",
+    "Manipur",
+    "Mizoram",
+    "Nagaland",
+    "Uttarakhand"
+   ],
+   "size": 5,
+   "mean_indicators": {
+    "Obesity_Women": 25.3,
+    "Obesity_Men": 28.2,
+    "Anaemia_Women": 35.2,
+    "Anaemia_Children": 49.5,
+    "BloodSugar_Women": 11.2,
+    "BloodSugar_Men": 14.1,
+    "Hypertension_Women": 22.2,
+    "Hypertension_Men": 30.4
+   }
+  },
+  {
+   "cluster_id": 4,
+   "states": [
+    "Assam",
+    "Bihar",
+    "Chhattisgarh",
+    "Jharkhand",
+    "Madhya Pradesh",
+    "Rajasthan",
+    "Uttar Pradesh"
+   ],
+   "size": 7,
+   "mean_indicators": {
+    "Obesity_Women": 15.4,
+    "Obesity_Men": 15.7,
+    "Anaemia_Women": 59.3,
+    "Anaemia_Children": 69.0,
+    "BloodSugar_Women": 10.2,
+    "BloodSugar_Men": 12.8,
+    "Hypertension_Women": 18.7,
+    "Hypertension_Men": 21.6
+   }
+  },
+  {
+   "cluster_id": 5,
+   "states": [
+    "Meghalaya"
+   ],
+   "size": 1,
+   "mean_indicators": {
+    "Obesity_Women": 11.5,
+    "Obesity_Men": 13.9,
+    "Anaemia_Women": 53.8,
+    "Anaemia_Children": 45.1,
+    "BloodSugar_Women": 9.5,
+    "BloodSugar_Men": 13.9,
+    "Hypertension_Women": 18.7,
+    "Hypertension_Men": 21.4
+   }
+  }
+ ]
+}

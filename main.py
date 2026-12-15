@@ -48,43 +48,26 @@ STATIC_DIR.mkdir(exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 # ─────────────────────────────────────────────────────────────────────────────
-# HARDCODED NFHS-5 DATA  (matches the notebook's pivot exactly)
-# This mirrors what the notebook produces after cleaning the Kaggle CSV.
-# If you place the CSV at data/nfhs5.csv the pipeline will use live data.
+# NFHS-5 DATA
+# cleaned_nfhs5.csv is the notebook's output: NFHS-5 (2019-21) state fact-sheet
+# values, in percent. The analysis covers the 31 states and UTs in STATE_META.
 # ─────────────────────────────────────────────────────────────────────────────
-NFHS5_HARDCODED = [
-    {"State":"Andhra Pradesh","Obesity_Women":33.5,"Obesity_Men":25.0,"Anaemia_Women":44.0,"Anaemia_Children":55.4,"BloodSugar_Women":15.0,"BloodSugar_Men":18.5,"Hypertension_Women":16.5,"Hypertension_Men":26.5},
-    {"State":"Arunachal Pradesh","Obesity_Women":23.5,"Obesity_Men":19.0,"Anaemia_Women":35.5,"Anaemia_Children":52.0,"BloodSugar_Women":9.5,"BloodSugar_Men":11.5,"Hypertension_Women":18.0,"Hypertension_Men":27.5},
-    {"State":"Assam","Obesity_Women":17.5,"Obesity_Men":11.0,"Anaemia_Women":54.5,"Anaemia_Children":68.4,"BloodSugar_Women":8.5,"BloodSugar_Men":10.5,"Hypertension_Women":13.0,"Hypertension_Men":20.0},
-    {"State":"Bihar","Obesity_Women":11.0,"Obesity_Men":7.5,"Anaemia_Women":63.5,"Anaemia_Children":69.4,"BloodSugar_Women":7.5,"BloodSugar_Men":9.0,"Hypertension_Women":10.5,"Hypertension_Men":16.5},
-    {"State":"Chhattisgarh","Obesity_Women":17.5,"Obesity_Men":11.0,"Anaemia_Women":47.0,"Anaemia_Children":62.6,"BloodSugar_Women":9.5,"BloodSugar_Men":11.5,"Hypertension_Women":13.0,"Hypertension_Men":20.5},
-    {"State":"Goa","Obesity_Women":37.0,"Obesity_Men":31.0,"Anaemia_Women":41.5,"Anaemia_Children":53.5,"BloodSugar_Women":16.5,"BloodSugar_Men":20.5,"Hypertension_Women":22.0,"Hypertension_Men":33.5},
-    {"State":"Gujarat","Obesity_Women":29.0,"Obesity_Men":21.5,"Anaemia_Women":52.5,"Anaemia_Children":78.9,"BloodSugar_Women":12.5,"BloodSugar_Men":15.5,"Hypertension_Women":16.5,"Hypertension_Men":25.5},
-    {"State":"Haryana","Obesity_Women":30.5,"Obesity_Men":22.0,"Anaemia_Women":58.5,"Anaemia_Children":70.5,"BloodSugar_Women":12.5,"BloodSugar_Men":15.5,"Hypertension_Women":15.5,"Hypertension_Men":25.0},
-    {"State":"Himachal Pradesh","Obesity_Women":28.5,"Obesity_Men":22.0,"Anaemia_Women":54.5,"Anaemia_Children":64.3,"BloodSugar_Women":13.5,"BloodSugar_Men":16.5,"Hypertension_Women":20.5,"Hypertension_Men":31.5},
-    {"State":"Jharkhand","Obesity_Women":12.5,"Obesity_Men":7.5,"Anaemia_Women":65.5,"Anaemia_Children":67.4,"BloodSugar_Women":8.0,"BloodSugar_Men":9.5,"Hypertension_Women":11.5,"Hypertension_Men":17.5},
-    {"State":"Karnataka","Obesity_Women":33.5,"Obesity_Men":24.5,"Anaemia_Women":45.5,"Anaemia_Children":59.6,"BloodSugar_Women":15.0,"BloodSugar_Men":19.0,"Hypertension_Women":16.5,"Hypertension_Men":26.5},
-    {"State":"Kerala","Obesity_Women":32.5,"Obesity_Men":28.0,"Anaemia_Women":34.5,"Anaemia_Children":39.4,"BloodSugar_Women":18.5,"BloodSugar_Men":23.5,"Hypertension_Women":20.5,"Hypertension_Men":31.5},
-    {"State":"Madhya Pradesh","Obesity_Women":16.0,"Obesity_Men":10.0,"Anaemia_Women":54.7,"Anaemia_Children":72.7,"BloodSugar_Women":9.0,"BloodSugar_Men":10.5,"Hypertension_Women":11.5,"Hypertension_Men":18.0},
-    {"State":"Maharashtra","Obesity_Women":29.5,"Obesity_Men":21.5,"Anaemia_Women":45.7,"Anaemia_Children":68.9,"BloodSugar_Women":13.5,"BloodSugar_Men":16.5,"Hypertension_Women":15.5,"Hypertension_Men":24.5},
-    {"State":"Manipur","Obesity_Women":28.5,"Obesity_Men":19.5,"Anaemia_Women":31.5,"Anaemia_Children":49.5,"BloodSugar_Women":11.5,"BloodSugar_Men":14.5,"Hypertension_Women":20.0,"Hypertension_Men":30.5},
-    {"State":"Meghalaya","Obesity_Women":20.0,"Obesity_Men":13.5,"Anaemia_Women":45.5,"Anaemia_Children":62.5,"BloodSugar_Women":8.5,"BloodSugar_Men":10.0,"Hypertension_Women":14.0,"Hypertension_Men":22.5},
-    {"State":"Mizoram","Obesity_Women":32.5,"Obesity_Men":24.5,"Anaemia_Women":35.5,"Anaemia_Children":50.0,"BloodSugar_Women":11.5,"BloodSugar_Men":14.0,"Hypertension_Women":18.5,"Hypertension_Men":28.5},
-    {"State":"Nagaland","Obesity_Women":26.5,"Obesity_Men":19.4,"Anaemia_Women":28.5,"Anaemia_Children":55.8,"BloodSugar_Women":11.0,"BloodSugar_Men":12.5,"Hypertension_Women":16.5,"Hypertension_Men":24.8},
-    {"State":"Odisha","Obesity_Women":18.5,"Obesity_Men":11.5,"Anaemia_Women":63.2,"Anaemia_Children":61.3,"BloodSugar_Women":10.5,"BloodSugar_Men":12.5,"Hypertension_Women":14.0,"Hypertension_Men":22.5},
-    {"State":"Punjab","Obesity_Women":41.0,"Obesity_Men":33.5,"Anaemia_Women":52.7,"Anaemia_Children":61.5,"BloodSugar_Women":16.2,"BloodSugar_Men":18.5,"Hypertension_Women":23.5,"Hypertension_Men":35.8},
-    {"State":"Rajasthan","Obesity_Women":22.5,"Obesity_Men":16.2,"Anaemia_Women":54.4,"Anaemia_Children":74.2,"BloodSugar_Women":10.5,"BloodSugar_Men":12.4,"Hypertension_Women":13.8,"Hypertension_Men":21.7},
-    {"State":"Sikkim","Obesity_Women":35.5,"Obesity_Men":30.2,"Anaemia_Women":38.5,"Anaemia_Children":53.2,"BloodSugar_Women":15.6,"BloodSugar_Men":18.5,"Hypertension_Women":23.5,"Hypertension_Men":35.8},
-    {"State":"Tamil Nadu","Obesity_Women":40.5,"Obesity_Men":31.0,"Anaemia_Women":45.5,"Anaemia_Children":57.3,"BloodSugar_Women":17.5,"BloodSugar_Men":21.5,"Hypertension_Women":20.0,"Hypertension_Men":32.0},
-    {"State":"Telangana","Obesity_Women":38.5,"Obesity_Men":28.5,"Anaemia_Women":47.5,"Anaemia_Children":55.5,"BloodSugar_Women":16.5,"BloodSugar_Men":20.5,"Hypertension_Women":17.5,"Hypertension_Men":28.5},
-    {"State":"Tripura","Obesity_Women":21.5,"Obesity_Men":13.5,"Anaemia_Women":53.5,"Anaemia_Children":72.0,"BloodSugar_Women":10.8,"BloodSugar_Men":12.0,"Hypertension_Women":15.0,"Hypertension_Men":22.5},
-    {"State":"Uttar Pradesh","Obesity_Women":14.5,"Obesity_Men":9.2,"Anaemia_Women":50.4,"Anaemia_Children":66.4,"BloodSugar_Women":9.2,"BloodSugar_Men":10.8,"Hypertension_Women":12.0,"Hypertension_Men":18.5},
-    {"State":"Uttarakhand","Obesity_Women":25.5,"Obesity_Men":18.5,"Anaemia_Women":55.5,"Anaemia_Children":64.2,"BloodSugar_Women":12.5,"BloodSugar_Men":14.8,"Hypertension_Women":18.5,"Hypertension_Men":28.5},
-    {"State":"West Bengal","Obesity_Women":24.5,"Obesity_Men":15.8,"Anaemia_Women":62.7,"Anaemia_Children":69.5,"BloodSugar_Women":11.5,"BloodSugar_Men":13.5,"Hypertension_Women":16.0,"Hypertension_Men":24.5},
-    {"State":"Delhi","Obesity_Women":34.5,"Obesity_Men":28.0,"Anaemia_Women":54.2,"Anaemia_Children":65.5,"BloodSugar_Women":14.5,"BloodSugar_Men":17.5,"Hypertension_Women":18.5,"Hypertension_Men":28.8},
-    {"State":"Jammu & Kashmir","Obesity_Women":26.5,"Obesity_Men":20.5,"Anaemia_Women":47.5,"Anaemia_Children":62.5,"BloodSugar_Women":12.5,"BloodSugar_Men":15.5,"Hypertension_Women":21.5,"Hypertension_Men":33.5},
-    {"State":"Puducherry","Obesity_Women":42.5,"Obesity_Men":35.0,"Anaemia_Women":44.5,"Anaemia_Children":55.5,"BloodSugar_Women":19.5,"BloodSugar_Men":24.5,"Hypertension_Women":24.5,"Hypertension_Men":37.5},
+INDICATORS = [
+    "Obesity_Women", "Obesity_Men", "Anaemia_Women", "Anaemia_Children",
+    "BloodSugar_Women", "BloodSugar_Men", "Hypertension_Women", "Hypertension_Men",
 ]
+CSV_NAME_FIXES = {"NCT Delhi": "Delhi"}
+
+
+def load_nfhs5() -> list[dict]:
+    df = pd.read_csv(BASE_DIR / "cleaned_nfhs5.csv")
+    df["State"] = df["State"].replace(CSV_NAME_FIXES)
+    df = df[df["State"].isin(STATE_META)]
+    missing = set(STATE_META) - set(df["State"])
+    if missing:
+        raise ValueError(f"states missing from cleaned_nfhs5.csv: {sorted(missing)}")
+    return df[["State"] + INDICATORS].round(1).to_dict(orient="records")
+
 
 # State abbreviation + region mapping
 STATE_META = {
@@ -121,7 +104,11 @@ STATE_META = {
     "Puducherry":         ("PY","South"),
 }
 
-# ── Analysis pipeline (matches notebook logic exactly) ────────────────────────
+NFHS5 = load_nfhs5()
+
+KNN_K = 3  # mutual nearest neighbours per state in the clustering graph
+
+# ── Analysis pipeline ─────────────────────────────────────────────────────────
 
 def run_pipeline():
     """
@@ -130,7 +117,7 @@ def run_pipeline():
     Task 2 — State Clustering via Graph + BFS
     Returns (health_df, risk_df, clusters)
     """
-    health_df = pd.DataFrame(NFHS5_HARDCODED)
+    health_df = pd.DataFrame(NFHS5)
     health_df["Gender_Obesity_Gap"] = health_df["Obesity_Women"] - health_df["Obesity_Men"]
 
     # ── Task 1: Composite Risk ───────────────────────────────────────────────
@@ -173,14 +160,24 @@ def run_pipeline():
     risk_df["Rank"] = risk_df.index + 1
 
     # ── Task 2: BFS Clustering ───────────────────────────────────────────────
-    THRESHOLD = 0.05
-    states  = risk_df["State"].tolist()
-    scores  = risk_df["Composite_Risk"].tolist()
+    # Nodes are states; an edge joins two states whose 8-indicator health
+    # PROFILES (min-max normalised) are mutual k-nearest neighbours. BFS then
+    # finds the connected components.
+    #
+    # The first version linked states whose composite scores were within 0.05.
+    # A threshold on one number chains: A~B and B~C link A to C however far
+    # apart they are, and 27 of 31 states fell into a single cluster. It also
+    # grouped states by how bad they are rather than by what is wrong. Mutual
+    # kNN on the full profile stops chaining and groups by the kind of burden.
+    states = risk_df["State"].tolist()
+    profile = risk_df.set_index("State").loc[states, risk_columns].to_numpy()
+    dist = np.sqrt(((profile[:, None, :] - profile[None, :, :]) ** 2).sum(axis=-1))
+    neighbours = [set(np.argsort(dist[i])[1:KNN_K + 1]) for i in range(len(states))]
 
     graph = {s: [] for s in states}
     for i in range(len(states)):
-        for j in range(i + 1, len(states)):
-            if abs(scores[i] - scores[j]) <= THRESHOLD:
+        for j in neighbours[i]:
+            if i in neighbours[j] and states[j] not in graph[states[i]]:
                 graph[states[i]].append(states[j])
                 graph[states[j]].append(states[i])
 
@@ -216,7 +213,7 @@ _health_df, _risk_df, _clusters = run_pipeline()
 def get_health_data():
     """Returns raw health metrics per state with abbr + region."""
     rows = []
-    for row in NFHS5_HARDCODED:
+    for row in NFHS5:
         abbr, region = STATE_META.get(row["State"], ("??", "Other"))
         rows.append({**row, "abbr": abbr, "region": region})
     return JSONResponse(content=rows)
@@ -246,7 +243,8 @@ def get_clusters():
     return JSONResponse(content={
         "total_clusters": len(_clusters),
         "clusters": [
-            {"cluster_id": i+1, "states": sorted(c), "size": len(c)}
+            {"cluster_id": i+1, "states": sorted(c), "size": len(c),
+             "mean_indicators": _health_df[_health_df["State"].isin(c)][INDICATORS].mean().round(1).to_dict()}
             for i, c in enumerate(_clusters)
         ]
     })
@@ -255,7 +253,7 @@ def get_clusters():
 @app.get("/api/summary")
 def get_summary():
     """National-level summary statistics."""
-    df = pd.DataFrame(NFHS5_HARDCODED)
+    df = pd.DataFrame(NFHS5)
     tier_counts = _risk_df["Risk_Tier"].value_counts().to_dict()
     return JSONResponse(content={
         "total_states":          int(len(df)),
@@ -300,12 +298,11 @@ def get_map():
             "Dadra & Nagar Haveli and Daman & Diu": "Dadra and Nagar Haveli and Daman and Diu",
             "NCT of Delhi": "Delhi",
             "Jammu & Kashmir": "Jammu and Kashmir",
-            "Odisha": "Orissa",
         }
         map_df["State"] = map_df["State"].replace(state_mapping)
         map_df = map_df[~map_df["State"].isin(["Lakshadweep", "Ladakh"])]
 
-        india_map = folium.Map(location=[22.5, 79], zoom_start=5, tiles="CartoDB positron")
+        india_map = folium.Map(location=[22.5, 79], zoom_start=5, tiles="OpenStreetMap")
 
         folium.Choropleth(
             geo_data=geojson_data,

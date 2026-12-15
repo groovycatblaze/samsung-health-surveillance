@@ -1,0 +1,281 @@
+[
+ {
+  "rank": 1,
+  "state": "Puducherry",
+  "abbr": "PY",
+  "region": "South",
+  "composite_risk": 0.7556,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 2,
+  "state": "Punjab",
+  "abbr": "PB",
+  "region": "North",
+  "composite_risk": 0.6826,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 3,
+  "state": "Tamil Nadu",
+  "abbr": "TN",
+  "region": "South",
+  "composite_risk": 0.6617,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 4,
+  "state": "Andhra Pradesh",
+  "abbr": "AP",
+  "region": "South",
+  "composite_risk": 0.6462,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 5,
+  "state": "Delhi",
+  "abbr": "DL",
+  "region": "North",
+  "composite_risk": 0.6314,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 6,
+  "state": "Telangana",
+  "abbr": "TS",
+  "region": "South",
+  "composite_risk": 0.6065,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 7,
+  "state": "Kerala",
+  "abbr": "KL",
+  "region": "South",
+  "composite_risk": 0.5662,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 8,
+  "state": "Goa",
+  "abbr": "GA",
+  "region": "West",
+  "composite_risk": 0.5538,
+  "risk_tier": "Critical",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 9,
+  "state": "Haryana",
+  "abbr": "HR",
+  "region": "North",
+  "composite_risk": 0.5485,
+  "risk_tier": "High",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 10,
+  "state": "Sikkim",
+  "abbr": "SK",
+  "region": "North East",
+  "composite_risk": 0.5479,
+  "risk_tier": "High",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 11,
+  "state": "Gujarat",
+  "abbr": "GJ",
+  "region": "West",
+  "composite_risk": 0.5364,
+  "risk_tier": "High",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 12,
+  "state": "West Bengal",
+  "abbr": "WB",
+  "region": "East",
+  "composite_risk": 0.5197,
+  "risk_tier": "High",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 13,
+  "state": "Karnataka",
+  "abbr": "KA",
+  "region": "South",
+  "composite_risk": 0.5129,
+  "risk_tier": "High",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 14,
+  "state": "Jammu & Kashmir",
+  "abbr": "JK",
+  "region": "North",
+  "composite_risk": 0.5114,
+  "risk_tier": "High",
+  "bfs_cluster": 2
+ },
+ {
+  "rank": 15,
+  "state": "Tripura",
+  "abbr": "TR",
+  "region": "North East",
+  "composite_risk": 0.5085,
+  "risk_tier": "High",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 16,
+  "state": "Odisha",
+  "abbr": "OD",
+  "region": "East",
+  "composite_risk": 0.4772,
+  "risk_tier": "High",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 17,
+  "state": "Himachal Pradesh",
+  "abbr": "HP",
+  "region": "North",
+  "composite_risk": 0.4634,
+  "risk_tier": "Moderate",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 18,
+  "state": "Maharashtra",
+  "abbr": "MH",
+  "region": "West",
+  "composite_risk": 0.4523,
+  "risk_tier": "Moderate",
+  "bfs_cluster": 1
+ },
+ {
+  "rank": 19,
+  "state": "Uttarakhand",
+  "abbr": "UK",
+  "region": "North",
+  "composite_risk": 0.4194,
+  "risk_tier": "Moderate",
+  "bfs_cluster": 3
+ },
+ {
+  "rank": 20,
+  "state": "Assam",
+  "abbr": "AS",
+  "region": "North East",
+  "composite_risk": 0.3962,
+  "risk_tier": "Moderate",
+  "bfs_cluster": 4
+ },
+ {
+  "rank": 21,
+  "state": "Bihar",
+  "abbr": "BR",
+  "region": "East",
+  "composite_risk": 0.3772,
+  "risk_tier": "Moderate",
+  "bfs_cluster": 4
+ },
+ {
+  "rank": 22,
+  "state": "Manipur",
+  "abbr": "MN",
+  "region": "North East",
+  "composite_risk": 0.3658,
+  "risk_tier": "Moderate",
+  "bfs_cluster": 3
+ },
+ {
+  "rank": 23,
+  "state": "Madhya Pradesh",
+  "abbr": "MP",
+  "region": "Central",
+  "composite_risk": 0.355,
+  "risk_tier": "Moderate",
+  "bfs_cluster": 4
+ },
+ {
+  "rank": 24,
+  "state": "Arunachal Pradesh",
+  "abbr": "AR",
+  "region": "North East",
+  "composite_risk": 0.3512,
+  "risk_tier": "Low",
+  "bfs_cluster": 3
+ },
+ {
+  "rank": 25,
+  "state": "Jharkhand",
+  "abbr": "JH",
+  "region": "East",
+  "composite_risk": 0.3417,
+  "risk_tier": "Low",
+  "bfs_cluster": 4
+ },
+ {
+  "rank": 26,
+  "state": "Uttar Pradesh",
+  "abbr": "UP",
+  "region": "North",
+  "composite_risk": 0.3406,
+  "risk_tier": "Low",
+  "bfs_cluster": 4
+ },
+ {
+  "rank": 27,
+  "state": "Chhattisgarh",
+  "abbr": "CG",
+  "region": "Central",
+  "composite_risk": 0.3377,
+  "risk_tier": "Low",
+  "bfs_cluster": 4
+ },
+ {
+  "rank": 28,
+  "state": "Mizoram",
+  "abbr": "MZ",
+  "region": "North East",
+  "composite_risk": 0.3185,
+  "risk_tier": "Low",
+  "bfs_cluster": 3
+ },
+ {
+  "rank": 29,
+  "state": "Rajasthan",
+  "abbr": "RJ",
+  "region": "North West",
+  "composite_risk": 0.2677,
+  "risk_tier": "Low",
+  "bfs_cluster": 4
+ },
+ {
+  "rank": 30,
+  "state": "Meghalaya",
+  "abbr": "ML",
+  "region": "North East",
+  "composite_risk": 0.1763,
+  "risk_tier": "Low",
+  "bfs_cluster": 5
+ },
+ {
+  "rank": 31,
+  "state": "Nagaland",
+  "abbr": "NL",
+  "region": "North East",
+  "composite_risk": 0.1603,
+  "risk_tier": "Low",
+  "bfs_cluster": 3
+ }
+]

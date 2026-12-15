@@ -1,0 +1,16 @@
+{
+ "total_states": 31,
+ "total_clusters": 5,
+ "avg_anaemia_women": 53.1,
+ "avg_anaemia_children": 62.2,
+ "avg_obesity_women": 26.6,
+ "avg_hypertension_women": 22.7,
+ "highest_risk_state": "Puducherry",
+ "lowest_risk_state": "Nagaland",
+ "tier_counts": {
+  "Critical": 8,
+  "High": 8,
+  "Low": 8,
+  "Moderate": 7
+ }
+}
