@@ -1,6 +1,6 @@
 # nfhs-5 health risk surveillance
 
-**live demo:** https://groovycatblaze.github.io/samsung-health-surveillance/
+**live demo:** https://groovycatblaze.github.io/nfhs5-health-risk/
 
 state-level health risk analysis across india using nfhs-5 (2019–21) data. computes a composite risk index, clusters states via bfs graph traversal, and serves everything through a fastapi backend with an interactive choropleth dashboard.
 
@@ -30,8 +30,8 @@ takes eight nfhs-5 indicators (overweight/obesity, anaemia, high blood sugar and
 ## quickstart
 
 ```bash
-git clone https://github.com/groovycatblaze/samsung-health-surveillance
-cd samsung-health-surveillance
+git clone https://github.com/groovycatblaze/nfhs5-health-risk
+cd nfhs5-health-risk
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
@@ -89,3 +89,7 @@ national family health survey (nfhs-5), 2019–21. `cleaned_nfhs5.csv` is the no
 ## static site
 
 `python build_static.py` calls every endpoint in-process, saves the responses under `docs/api/`, and writes `docs/index.html` in static mode, which is what github pages serves.
+
+## team
+
+built with [nitheesh](https://github.com/Nitheesh21) and [arnav vasisht sharma](https://github.com/ArnavVasishtSharma).
